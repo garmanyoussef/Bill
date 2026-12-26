@@ -1,4 +1,4 @@
-DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -53,10 +53,44 @@ async function unlock() {
   } catch (e) { msg.textContent = 'Something went wrong. Try again.'; }
 }
 
-function show(person) {
+function show(people) {
+  document.getElementById('gate').style.display = 'none';
+  const box = document.getElementById('info');
+  box.style.display = 'block';
+  box.innerHTML = '';
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const now = new Date();
+  let celebrate = false;
+  people.forEach(person => {
+    const sec = document.createElement('div');
+    sec.style.cssText = 'margin:28px 0;padding-bottom:20px;border-bottom:1px solid #ddd';
+    const h = document.createElement('h1');
+    h.textContent = person.name;
+    sec.appendChild(h);
+    if (person.relation) { const r = document.createElement('p'); r.textContent = person.relation; sec.appendChild(r); }
+    if (person.birthday) {
+      const [y, m, d] = person.birthday.split('-').map(Number);
+      const b = document.createElement('p');
+      b.textContent = 'Born ' + months[m-1] + ' ' + d + ', ' + y;
+      sec.appendChild(b);
+      if (now.getMonth() + 1 === m && now.getDate() === d) {
+        celebrate = true;
+        const g = document.createElement('p');
+        g.textContent = 'Wishing you a wonderful birthday, ' + person.name.split(' ')[0] + '.';
+        g.style.cssText = 'font-size:1.3rem;color:#8a6d1d';
+        sec.appendChild(g);
+      }
+    }
+    if (person.extra) { const e = document.createElement('p'); e.textContent = person.extra; sec.appendChild(e); }
+    box.appendChild(sec);
+  });
+  if (celebrate) confetti();
+}
+
+function oldShow(person) {
   document.getElementById('gate').style.display = 'none';
   document.getElementById('info').style.display = 'block';
-  document.getElementById('name').textContent = person.name + ' Garman';
+  document.getElementById('name').textContent = person.name;
   const [y, m, d] = person.birthday.split('-').map(Number);
   const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   document.getElementById('birthday').textContent = 'Born ' + months[m-1] + ' ' + d + ', ' + y;
